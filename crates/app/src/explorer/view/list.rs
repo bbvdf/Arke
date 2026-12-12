@@ -383,7 +383,7 @@ impl Explorer {
             .on_mouse_down(
                 MouseButton::Middle,
                 cx.listener(move |this, event: &MouseDownEvent, _, cx| {
-                    this.on_row_middle_down(ix, event.modifiers.control, cx);
+                    this.on_row_middle_down(ix, true, cx);
                 }),
             )
             .on_mouse_down(

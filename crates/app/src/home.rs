@@ -333,8 +333,8 @@ pub(crate) struct RecentFile {
 pub(crate) enum HomeEvent {
     /// Open the folder in the current tab (drive, network location)
     OpenFolder(PathBuf),
-    /// Open the folder in a new tab (middle click or Ctrl+click), in the background unless
-    /// `activate` (Ctrl+Shift+click); Home stays then.
+    /// Open the folder in a new tab (middle click or Ctrl+click), in front; `activate` false
+    /// opens it in the background instead.
     OpenInNewTab { path: PathBuf, activate: bool },
     /// Go to the file's folder and select it
     Reveal(PathBuf),
@@ -1009,7 +1009,7 @@ impl HomePage {
                         if let Some(parent) = parent.clone() {
                             cx.emit(HomeEvent::OpenInNewTab {
                                 path: parent,
-                                activate: e.modifiers.control,
+                                activate: true,
                             });
                         }
                     }),
@@ -1050,8 +1050,8 @@ impl HomePage {
     }
 
     /// Click opens (a double click, unless "Single click to open"; the first click of a double
-    /// click only picks the card); middle click or Ctrl+click opens in a new tab (when there's a
-    /// folder to open).
+    /// click only picks the card); middle click or Ctrl+click opens in a new tab in front (when
+    /// there's a folder to open).
     fn card_actions(
         el: gpui::Stateful<gpui::Div>,
         key: String,
@@ -1083,7 +1083,7 @@ impl HomePage {
                 cx.listener(move |_, e: &MouseDownEvent, _, cx| {
                     cx.emit(HomeEvent::OpenInNewTab {
                         path: path.clone(),
-                        activate: e.modifiers.control,
+                        activate: true,
                     });
                 }),
             )

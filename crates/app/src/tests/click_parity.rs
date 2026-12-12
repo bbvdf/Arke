@@ -229,11 +229,11 @@ fn single_click_mode_launches_a_file_once_per_run(cx: &mut TestAppContext) {
     single_click(false, cx);
 }
 
-/// Middle click on a folder opens it in a background tab; with Ctrl it opens and switches to it
-/// (#591).
+/// Middle click on a folder opens it in a new tab and switches to it; Ctrl+middle click does the
+/// same (#591).
 #[gpui::test]
 #[cfg_attr(not(windows), ignore = "written with Windows paths")]
-fn ctrl_middle_click_opens_a_folder_tab_in_front(cx: &mut TestAppContext) {
+fn middle_click_opens_a_folder_tab_in_front(cx: &mut TestAppContext) {
     single_click(false, cx);
     let fs = FakeFs::new();
     fs.insert_dir(r"C:\t", vec![dir("a"), dir("b")]);
@@ -268,8 +268,8 @@ fn ctrl_middle_click_opens_a_folder_tab_in_front(cx: &mut TestAppContext) {
     middle(cx, 0., Modifiers::none());
     assert_eq!(
         state(cx),
-        (2, 0),
-        "plain middle click stays in the background"
+        (2, 1),
+        "plain middle click switches to the new tab"
     );
 
     let ctrl = Modifiers {
