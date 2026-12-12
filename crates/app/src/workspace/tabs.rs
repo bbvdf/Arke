@@ -64,8 +64,8 @@ impl Workspace {
 
     /// "Open in new tab" and the like: with one tab per folder (a setting, on by default), a tab
     /// already showing `path` comes forward instead of a second one opening. Asked for in the
-    /// background (middle click), that tab stays where it is: a run of middle clicks isn't
-    /// interrupted. Duplicate tab and New tab here always open one ([`Self::open_tab`]).
+    /// background (`activate` false), that tab stays where it is and flashes: a run of
+    /// background clicks isn't interrupted. Duplicate tab and New tab here always open one ([`Self::open_tab`]).
     pub(crate) fn open_folder_tab(
         &mut self,
         path: PathBuf,
@@ -851,7 +851,7 @@ impl Workspace {
         cx: &mut Context<Self>,
     ) {
         let at = self.tabs.len();
-        self.open_folder_tab(path, at, modifiers.control, window, cx);
+        self.open_folder_tab(path, at, true, window, cx);
     }
 
     /// A click on a folder in the sidebar: opens it here, or with Ctrl in a new tab, in the

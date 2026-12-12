@@ -430,10 +430,9 @@ impl Workspace {
     }
 
     /// A middle click on a page's entry (Home, Settings, the Recycle Bin): the page opens in a
-    /// new tab behind the active one, which stays shown. A page that exists once and is open
-    /// already isn't opened again: its tab flashes instead, as a folder's does (#599). With
-    /// `activate` (Ctrl+middle click, as for a folder, #591) the new tab, or the one already
-    /// showing the page, comes to the front instead.
+    /// new tab in front. With `activate` false it opens behind the active tab instead, as code
+    /// that asks for a background tab does. A page that exists once and is open already isn't
+    /// opened again: its tab comes to the front, or flashes in the background.
     pub(super) fn open_page_in_background(
         &mut self,
         kind: PageKind,

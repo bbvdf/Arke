@@ -1824,7 +1824,7 @@ fn crumb_piece(
                 cx.stop_propagation();
                 cx.emit(super::ExplorerEvent::OpenInNewTab {
                     path: target.clone(),
-                    activate: e.modifiers.control,
+                    activate: true,
                 });
             }),
         )

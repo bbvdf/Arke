@@ -2401,7 +2401,7 @@ fn click_drawn_with(
     cx.run_until_parked();
 }
 
-/// A middle click on the element drawn as `selector` (opens a page in a tab behind).
+/// A middle click on the element drawn as `selector` (opens a page in a tab in front).
 fn middle_click_drawn(cx: &mut VisualTestContext, selector: &'static str) {
     use gpui::{Modifiers, MouseButton};
     cx.run_until_parked();

@@ -4419,7 +4419,7 @@ fn the_home_row_lines_up_with_the_row_beside_it(cx: &mut TestAppContext) {
 /// #599, #657: a middle click on Home or Settings opens the page in a new tab behind the active
 /// one, on the sidebar's rows and on the collapsed sidebar's buttons alike.
 #[gpui::test]
-fn middle_click_on_home_and_settings_opens_a_background_tab(cx: &mut TestAppContext) {
+fn middle_click_on_home_and_settings_opens_front_tabs(cx: &mut TestAppContext) {
     use gpui::{Modifiers, MouseButton};
     let fs = FakeFs::new();
     fs.insert_many(r"C:\a", 1);
@@ -4457,9 +4457,17 @@ fn middle_click_on_home_and_settings_opens_a_background_tab(cx: &mut TestAppCont
         let settings_at: &'static str = Box::leak(settings_at.into_boxed_str());
         middle_click(cx, home_at);
         middle_click(cx, settings_at);
-        assert_eq!(active(&ws, cx), 0, "the tab shown stays shown");
         set_collapsed(cx, false);
         let titles = tab_names(cx);
+        let at = titles
+            .iter()
+            .position(|t| t == &settings)
+            .unwrap_or_else(|| panic!("collapsed: {collapsed}: no settings tab in {titles:?}"));
+        assert_eq!(
+            active(&ws, cx),
+            at,
+            "collapsed: {collapsed}: the page opened comes to the front"
+        );
         assert!(
             titles.len() > before && titles.contains(&settings),
             "collapsed: {collapsed}: {titles:?}"
